@@ -1,27 +1,31 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
-import * as messageContrller from './controllers/messages.contoller.js';
-import * as friendContrller from './controllers/friends.contoller.js';
 
+import { friendsRouter } from './routes/friends.router.js';
+import { messageRouter } from './routes/messages.router.js';
+
+//ind file path
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 
 const PORT = 8080;
 
+// middleware
 app.use((req, res, next) => {
 	const startTime = Date.now();
 	next();
 	const diff = Date.now() - startTime;
 	console.log(
-		`method: ${req.method}/n  URL: ${req.url} Time-difference ${+diff}ms`
+		`method: ${req.method} ${req.baseUrl}${req.url} Time-difference ${+diff}ms`
 	);
 });
 
+app.use('/site', express.static(path.join(__dirname, 'public')));
 app.use(express.json());
 
-app.post('/friends', friendContrller.newFriend);
-app.get('/friends', friendContrller.getFriends);
-app.get('/friends/:friendId', friendContrller.getOneFriend);
-
-app.post('/message', messageContrller.postMessages);
+app.use('/friends', friendsRouter);
+app.use('/message', messageRouter);
 
 app.listen(PORT, () => {
 	console.log(`Server is running on port:${PORT}...`);

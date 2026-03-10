@@ -1,0 +1,15 @@
+body {
+  padding: 50px;
+  font: 14px;
+}
+
+h1 {
+  text-align: center;
+
+}
+
+img {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
