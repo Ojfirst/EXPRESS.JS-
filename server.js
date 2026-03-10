@@ -4,6 +4,7 @@ import express from 'express';
 
 import { friendsRouter } from './routes/friends.router.js';
 import { messageRouter } from './routes/messages.router.js';
+import { hbsRouter } from './routes/handlebar.router.js';
 
 //find file path
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -18,15 +19,6 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
 
 const PORT = 8080;
-
-app.get('/hbs', (req, res) => {
-	res.render('index', {
-		title: 'handlebars example',
-		caption: 'The Hate You Gave',
-		imgSrc: 'img/th.jpg',
-		message: 'Hello, Handlebars is working perfectly!',
-	});
-});
 
 // middleware
 app.use((req, res, next) => {
@@ -43,6 +35,7 @@ app.use(express.json());
 
 app.use('/friends', friendsRouter);
 app.use('/message', messageRouter);
+app.use('/hbs', hbsRouter);
 
 app.listen(PORT, () => {
 	console.log(`Server is running on port:${PORT}...`);
