@@ -7,9 +7,26 @@ import { messageRouter } from './routes/messages.router.js';
 
 //find file path
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
 const app = express();
 
+// set view engine, views directory and handlebars configuration
+app.set('view engine', 'hbs');
+app.set('views', path.join(__dirname, 'views'));
+
+// The exposes the public directory to the client
+app.use(express.static(path.join(__dirname, 'public')));
+
 const PORT = 8080;
+
+app.get('/hbs', (req, res) => {
+	res.render('index', {
+		title: 'handlebars example',
+		caption: 'The Hate You Gave',
+		imgSrc: 'img/th.jpg',
+		message: 'Hello, Handlebars is working perfectly!',
+	});
+});
 
 // middleware
 app.use((req, res, next) => {
