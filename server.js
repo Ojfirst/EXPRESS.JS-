@@ -5,7 +5,7 @@ import express from 'express';
 import { friendsRouter } from './routes/friends.router.js';
 import { messageRouter } from './routes/messages.router.js';
 
-//ind file path
+//find file path
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 
